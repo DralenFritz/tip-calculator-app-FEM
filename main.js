@@ -5,12 +5,6 @@ const errorMessageNumber = document.getElementById('validateNumberError');
 
 const tipPercentages = document.querySelectorAll('.tip-button');
 
-const fivePercent = tipPercentages[0];
-const tenPercent = tipPercentages[1];
-const fifteenPercent = tipPercentages[2];
-const twentyFivePercent = tipPercentages[3];
-const fiftyPercent = tipPercentages[4];
-
 const customTip = document.getElementById('custom-tip-button');
 
 let currentlyActivePercent = document.querySelector('.tip-button.active');
@@ -151,7 +145,7 @@ function handleCustomButtonInput() {
     resetButton.classList.remove('disabled');
 
     let customTipValue = Number(customTip.value.trim());
-    if (customTipValue > 0 && customTipValue < 100) {
+    if (customTipValue >= 0 && customTipValue < 100) {
         successCustomInput();
     } else {
         showErrorCustom();
